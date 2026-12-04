@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aishah’s Naming Ceremony</title>
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#f9e08b;--g2:#d9a441;--g3:#fff5c8;--bg1:#12061f;--bg2:#2d0f4a;--bg3:#6b2160;--rose:#ff9fd0;--ink:#f6ecff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);background:radial-gradient(ellipse at 20% 0%,var(--bg3),transparent 55%),radial-gradient(ellipse at 90% 100%,#3b1d8f,transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg1));background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.gold{background:linear-gradient(90deg,var(--g2),var(--g3),var(--g1),var(--g2));background-size:250% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:70px 20px}
+.eyebrow{font-family:'Cinzel',serif;letter-spacing:.45em;text-transform:uppercase;font-size:.78rem;color:var(--g1);text-align:center}
+h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,4rem);text-align:center;margin:8px 0 34px;line-height:1.15}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:50px}
+.ring{position:relative;width:min(78vw,380px);aspect-ratio:1;display:grid;place-items:center;margin:26px 0}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(249,224,139,.55)}
+.ring::before{background:conic-gradient(from 0deg,transparent,rgba(249,224,139,.5),transparent 30%,rgba(255,159,208,.4),transparent 60%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 66%,transparent 67%);border:0;animation:spin 14s linear infinite}
+.ring::after{inset:9%;box-shadow:0 0 70px rgba(249,224,139,.2),inset 0 0 60px rgba(255,159,208,.18);background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-in{position:relative;z-index:2;animation:rise 1.4s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.welcome{font-family:'Cinzel',serif;letter-spacing:.4em;font-size:.7rem;text-transform:uppercase;color:var(--rose)}
+.big{font-family:'Great Vibes',cursive;font-size:clamp(3.6rem,17vw,6.4rem);line-height:1.05}
+.arab{font-size:1.5rem;color:var(--g1);opacity:.9;margin-top:2px}
+.tag{font-style:italic;font-size:clamp(1.2rem,3.5vw,1.7rem);max-width:560px;margin:0 auto;opacity:.95}
+.dates{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.date{padding:14px 26px;border-radius:18px;border:1px solid rgba(249,224,139,.45);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);min-width:200px}
+.date small{display:block;font-family:'Cinzel',serif;letter-spacing:.3em;font-size:.65rem;text-transform:uppercase;color:var(--rose)}
+.date b{display:block;font-family:'Cinzel',serif;font-weight:500;font-size:1.25rem;margin-top:4px;color:var(--g3)}
+.scroll{margin-top:34px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:#d9c6f5;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* COUNTDOWN */
+.count{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.unit{width:96px;padding:18px 0;border-radius:18px;text-align:center;border:1px solid rgba(249,224,139,.4);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.unit b{display:block;font-family:'Cinzel',serif;font-size:2.2rem;color:var(--g1)}
+.unit span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#d9c6f5}
+.done{text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,6vw,3.4rem)}
+.note{text-align:center;margin-top:20px;font-style:italic;opacity:.85}
+
+/* NAMES */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;perspective:1200px}
+.card{height:210px;cursor:pointer;outline:none;opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.card.in{opacity:1;transform:none}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;padding:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(135deg,var(--g1),rgba(255,255,255,.12),var(--g2));box-shadow:0 10px 30px rgba(0,0,0,.4);transition:box-shadow .3s}
+.card:hover .face,.card:focus-visible .face{box-shadow:0 16px 46px rgba(249,224,139,.35)}
+.back{transform:rotateY(180deg)}
+.inner{height:100%;border-radius:20px;background:linear-gradient(160deg,rgba(45,16,78,.96),rgba(90,30,100,.92));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 14px;position:relative;overflow:hidden}
+.front .inner::before{content:"";position:absolute;top:-60%;left:-60%;width:50%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:rotate(20deg);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{left:-60%}40%,100%{left:150%}}
+.num{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.3em;color:var(--g1);opacity:.8}
+.nm{font-family:'Great Vibes',cursive;font-size:clamp(2.1rem,5vw,2.7rem);line-height:1.2;margin:6px 0;word-break:break-word}
+.hint{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#d9c6f5;animation:pulse 2.4s infinite}
+.mean{font-style:italic;font-size:1.15rem;line-height:1.3;margin:4px 0 8px}
+.orig{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--g1)}
+.back .nm{font-size:1.9rem}
+
+/* STORY / PRAYER */
+.story{max-width:720px;margin:0 auto;text-align:center;font-size:1.35rem;line-height:1.7}
+.story p+p{margin-top:18px}
+.divider{font-size:1.4rem;color:var(--g1);letter-spacing:.6em;margin:26px 0;text-align:center}
+.btn{display:block;margin:30px auto 0;padding:12px 28px;border-radius:999px;cursor:pointer;border:0;background:linear-gradient(90deg,var(--g2),var(--g1));color:#2b1140;font:700 1.05rem 'Cormorant Garamond',serif;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(249,224,139,.35)}
+footer{position:relative;z-index:1;text-align:center;padding:30px 20px 60px;font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--g1)}
+footer small{display:block;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:#cdb8ee;text-transform:uppercase;margin-top:6px}
+
+/* SPOTLIGHT */
+.spot{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(10,3,22,.93);backdrop-filter:blur(8px)}
+.spot.open{display:flex}
+.spot .big{font-size:clamp(3.4rem,15vw,8rem)}
+.spot .mean{font-size:clamp(1.4rem,4vw,2.1rem)}
+.nav{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.nav .btn{margin:0}
+.nav .btn.ghost{background:rgba(255,255,255,.08);color:var(--g3);border:1px solid rgba(249,224,139,.5)}
+.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:20px;font-size:2.2rem;color:#fff;background:none;border:0;cursor:pointer;opacity:.8}
+
+.brand{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--g1);opacity:.9}
+.brand::before,.brand::after{content:"";display:inline-block;width:28px;height:1px;background:var(--g2);vertical-align:middle;margin:0 12px}
+.credit{display:block;margin-top:18px;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.35em;color:var(--g3);text-transform:uppercase}
+.credit b{font-weight:700;color:var(--g1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section class="hero">
+  
+ 
+  <div class="ring"><div class="ring-in">
+    <p class="welcome">Welcome, little one</p>
+    <h1 class="big gold">Aishah</h1>
+    <p class="arab">عائشة</p>
+  </div></div>
+  <p class="tag">A new life, a new joy, and sixteen beautiful names to carry her through.</p>
+  <div class="dates">
+    <div class="date"><small>Born on</small><b>28 November 2026</b></div>
+    <div class="date"><small>Named on</small><b>5 December 2026</b></div>
+  </div>
+  <p class="scroll">Scroll to discover ↓</p>
+</section>
+
+<section id="names">
+  <p class="eyebrow">Sixteen names · Sixteen blessings</p>
+  <h2 class="gold">Her Beautiful Names</h2>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="surprise">✨ Surprise me</button>
+</section>
+
+<section>
+  <div class="divider">✦ ✦ ✦</div>
+  <div class="story">
+    <p>Aishah, you arrived on the 28th of November and filled our home with light. Each name you carry is a prayer: for joy, for honour, for gratitude, for a life that is cherished.</p>
+    <p>May you live up to every one of them, and may every one of them live in you.</p>
+  </div>
+  <div class="divider">✦ ✦ ✦</div>
+</section>
+
+<footer>With love ♥<small>Tap a card to reveal its meaning</small><span class="credit">Crafted by <b>Swift Media</b></span></footer>
+
+<div class="spot" id="spot" role="dialog" aria-modal="true">
+  <button class="x" id="close" aria-label="Close">×</button>
+  <div>
+    <div class="num" id="sNum"></div>
+    <div class="big gold" id="sName"></div>
+    <div class="mean" id="sMean"></div>
+    <div class="orig" id="sOrig"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev">← Previous</button>
+      <button class="btn" id="rand">✨ Another</button>
+      <button class="btn ghost" id="next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+ {n:"Aishah",m:"Alive and thriving; she who lives",o:"Arabic"},
+ {n:"Aqeelah",m:"Intelligent, wise and noble",o:"Arabic"},
+ {n:"Abolarin",m:"Born into honour, she walks in it",o:"Yoruba"},
+ {n:"Ayomide",m:"My joy has arrived",o:"Yoruba"},
+ {n:"Adediwura",m:"The crown has turned to gold",o:"Yoruba"},
+ {n:"Adeshewa",m:"The crown has made beauty",o:"Yoruba"},
+ {n:"Adebola",m:"The crown has met with honour",o:"Yoruba"},
+ {n:"Ayoni",m:"Joy is ours to hold",o:"Yoruba"},
+ {n:"Ayobami",m:"Joy has found me",o:"Yoruba"},
+ {n:"Bamidele",m:"Follow me home",o:"Yoruba"},
+ {n:"Temitope",m:"Mine is thanksgiving",o:"Yoruba"},
+ {n:"Amope",m:"The one we pamper and hold dear",o:"Yoruba"},
+ {n:"Opeyemi",m:"Gratitude befits me",o:"Yoruba"},
+ {n:"Oyenike",m:"A title to be cherished and pampered",o:"Yoruba"},
+ {n:"Moromoke",m:"I have found one to cherish",o:"Yoruba"},
+ {n:"Arike",m:"One to be doted on and pampered",o:"Yoruba"}
+];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const grid=$('#grid');
+DATA.forEach((d,i)=>{
+  d.id=i;
+  const c=document.createElement('div');
+  c.className='card';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',d.n+', tap to reveal meaning');
+  c.style.transitionDelay=(i%4)*.1+'s,'+(i%4)*.1+'s';
+  c.innerHTML=`<div class="flip">
+    <div class="face front"><div class="inner"><div class="num">${pad(i+1)}</div><div class="nm gold">${d.n}</div><div class="hint">Tap to reveal</div></div></div>
+    <div class="face back"><div class="inner"><div class="nm gold">${d.n}</div><div class="mean">${d.m}</div><div class="orig">${d.o}</div></div></div></div>`;
+  c.addEventListener('click',e=>{c.classList.toggle('flipped');burst(e.clientX,e.clientY,18)});
+  c.addEventListener('dblclick',()=>openSpot(i));
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('flipped')}});
+  grid.appendChild(c);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+// Spotlight
+let cur=0;
+function show(i){cur=i;const d=DATA[i];$('#sNum').textContent=`NAME ${pad(i+1)} OF ${DATA.length}`;$('#sName').textContent=d.n;$('#sMean').textContent='“'+d.m+'”';$('#sOrig').textContent=d.o+' origin';confetti()}
+function openSpot(i){$('#spot').classList.add('open');show(i)}
+const rnd=()=>{let r;do{r=Math.random()*DATA.length|0}while(r===cur);return r};
+$('#surprise').onclick=()=>openSpot(rnd());
+$('#rand').onclick=()=>show(rnd());
+$('#next').onclick=()=>show((cur+1)%DATA.length);
+$('#prev').onclick=()=>show((cur+DATA.length-1)%DATA.length);
+$('#close').onclick=()=>$('#spot').classList.remove('open');
+addEventListener('keydown',e=>{if(!$('#spot').classList.contains('open'))return;if(e.key==='Escape')$('#close').click();if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+
+// Sparkles + bursts + confetti
+const cv=$('#fx'),ctx=cv.getContext('2d');let W,H;
+const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};addEventListener('resize',resize);resize();
+const amb=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.5,vy:-(Math.random()*.4+.1),vx:(Math.random()-.5)*.2,a:Math.random()*6,da:Math.random()*.02+.005}));
+let fx=[];
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=Math.random()*4+1.5;fx.push({t:'d',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,dl:.02,r:Math.random()*3+1,c:`255,${200+Math.random()*55|0},120`})}}
+function confetti(){const cols=['255,215,100','255,150,200','150,200,255','255,255,255'];for(let i=0;i<100;i++)fx.push({t:'r',x:Math.random()*W,y:-20-Math.random()*200,vx:(Math.random()-.5)*2,vy:Math.random()*3+2,l:1,dl:.004,w:Math.random()*8+4,h:Math.random()*5+3,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]})}
+addEventListener('pointermove',e=>{if(Math.random()<.4)fx.push({t:'d',x:e.clientX,y:e.clientY,vx:Math.random()-.5,vy:Math.random()-.2,l:.8,dl:.03,r:Math.random()*2+.8,c:'255,230,150'})});
+(function loop(){
+  ctx.clearRect(0,0,W,H);ctx.shadowBlur=10;ctx.shadowColor='#ffe9a0';
+  amb.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.da;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}ctx.beginPath();ctx.fillStyle=`rgba(255,236,160,${(Math.sin(p.a)+1)/2*.8})`;ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()});
+  fx=fx.filter(p=>p.l>0&&p.y<H+40);
+  fx.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=p.dl;
+    if(p.t==='d'){p.vy+=.07;ctx.fillStyle=`rgba(${p.c},${Math.max(p.l,0)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+    else{p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=`rgba(${p.c},${Math.max(p.l,0)})`;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}});
+  requestAnimationFrame(loop);
+})();
+setTimeout(()=>burst(innerWidth/2,innerHeight/2.3,40),900);
+</script>
+</body>
+</html>
